@@ -1,7 +1,8 @@
 
 <!DOCTYPE html>
 <html lang = "en">
-    <link rel="stylesheet" href="style2.css">
+    <head>
+<link rel="stylesheet" href="style2.css">
 
 <header>
     <h1>Heavenly Flowers</h1>
@@ -19,21 +20,22 @@
 
         <section class="form-card">
 
-            <h3>Contact Form - Emma</h3>
+            <h3>Contact Form </h3>
+            <form name="myForm" action="/action_page.php" onsubmit="return validateForm()" method="post">
 
             <label for="name">Name</label>
             <input type="text" id="name"
-                placeholder="Your full name"
+                placeholder="Emma "
                 minlength="2" required>
 
             <label for="email">Email</label>
             <input type="email" id="email"
-                placeholder="Your email address"
+                placeholder="emma23@gmail.com"
                 required>
 
             <label for="phone">Phone Number</label>
             <input type="tel" id="phone"
-                placeholder="Your phone number"
+                placeholder="+353476826"
                 pattern="[+]?[0-9 ]{7,15}"
                 required>
 
@@ -41,42 +43,23 @@
             <textarea id="message"
                 placeholder="Write your message here..."
                 minlength="10" required></textarea>
+            
+            <button type="submit">Send Message</button>
+            </form>
 
         </section>
 
-       
-
-        <section class="form-card">
-
-            <h3>Contact Form - Isabella</h3>
-
-            <label for="fullname">Full Name</label>
-            <input type="text" id="fullname"
-                placeholder="Your full name"
-                minlength="2" required>
-
-            <label for="email2">Email Address</label>
-            <input type="email" id="email2"
-                placeholder="Your email address"
-                required>
-
-            <label for="method">Preferred Contact Method</label>
-
-            <select id="method" required>
-                <option value="">Select contact method</option>
-                <option value="email">Email</option>
-                <option value="phone">Phone</option>
-                <option value="none">None</option>
-            </select>
-
-        </section>
-
-        <button type="submit">Send Message</button>
-
-        <p id="result"></p>
+       <p id="result"></p>
 
     </form>
-
+    
+    <footer class="contact-footer">
+        <h2>My Contact Details</h2>
+        <p><strong>Name:</strong> Victoria </p>
+        <p><strong>Email:</strong> victoria@gmail.com</p>
+        <p><strong>Phone:</strong> +353 96 496 1235</p>
+        <p><strong>Website:</strong> Heavenly Flowers</p>
+    </footer>
 </main>
 </html>
 
@@ -91,13 +74,18 @@
         let phone = document.getElementById("phone").value;
         let message = document.getElementById("message").value.trim();
 
-        if (name.length < 2) {
+        if (name.length == "") {
             alert("Please enter your name correctly.");
             return;
         }
 
         if (phone.replace(/[ +]/g, "").length < 7) {
             alert("Please enter a valid phone number.");
+            return;
+        }
+        
+        if (name === "" && phone === "" && message === "") {
+            alert("Error! Please fill in the form.");
             return;
         }
 

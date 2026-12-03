@@ -124,5 +124,20 @@ font-weight: bold;
 color: #754d59;
 margin-top: 25px;
 }
+.contact-footer {
+    text-align: center;
+    background-color: #f8dce8;
+    color: #71334f;
+    padding: 25px;
+    margin-top: 40px;
+    border-radius: 12px;
+}
 
+.contact-footer h2 {
+    margin-bottom: 15px;
+}
+
+.contact-footer p {
+    margin: 8px;
+}
 }
